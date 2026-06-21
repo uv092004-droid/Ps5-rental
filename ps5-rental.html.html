@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS5 Rental — Book Your Slot</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0f;
+    --dark: #12121a;
+    --card: #1a1a26;
+    --border: #2a2a3d;
+    --blue: #0088ff;
+    --blue-glow: rgba(0,136,255,0.18);
+    --white: #f0f0f8;
+    --muted: #7070a0;
+    --danger: #ff4466;
+    --success: #00cc88;
+    --warning: #ffaa00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(10,10,15,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+
+  .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 1.5rem; letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .logo span { color: var(--blue); }
+
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a {
+    color: var(--muted); text-decoration: none;
+    font-size: 0.85rem; font-weight: 500; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    padding: 90px 5% 70px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+    align-items: center; max-width: 1200px; margin: 0 auto;
+  }
+
+  .hero-eyebrow {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 28px; height: 2px; background: var(--blue);
+  }
+
+  .hero h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 900; line-height: 0.95;
+    text-transform: uppercase; letter-spacing: 0.02em;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 .accent { color: var(--blue); display: block; }
+
+  .hero-desc {
+    color: var(--muted); font-size: 1rem; line-height: 1.7;
+    margin-bottom: 36px; max-width: 440px;
+  }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--blue); color: #fff;
+    padding: 14px 28px; border-radius: 6px;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+    text-transform: uppercase; text-decoration: none;
+    border: none; cursor: pointer; transition: all 0.2s;
+    box-shadow: 0 0 24px rgba(0,136,255,0.3);
+  }
+  .btn-primary:hover {
+    background: #1a99ff;
+    box-shadow: 0 0 36px rgba(0,136,255,0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--white);
+    padding: 14px 28px; border-radius: 6px;
+    font-weight: 600; font-size: 0.9rem; letter-spacing: 0.04em;
+    text-transform: uppercase; text-decoration: none;
+    border: 1px solid var(--border); cursor: pointer; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); }
+
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  /* PS5 VISUAL */
+  .ps5-visual {
+    position: relative; display: flex; align-items: center; justify-content: center;
+  }
+
+  .ps5-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px;
+    text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 0 60px rgba(0,136,255,0.08);
+  }
+
+  .ps5-card::before {
+    content: ''; position: absolute; top: -40px; right: -40px;
+    width: 150px; height: 150px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,136,255,0.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .ps5-icon {
+    font-size: 6rem; line-height: 1; margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(0,136,255,0.4));
+  }
+
+  .ps5-badge {
+    display: inline-block;
+    background: var(--blue-glow); border: 1px solid var(--blue);
+    color: var(--blue); padding: 6px 16px; border-radius: 20px;
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 16px;
+  }
+
+  .rate-display {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 900; color: var(--white);
+  }
+  .rate-display span { font-size: 1.1rem; font-weight: 400; color: var(--muted); }
+
+  .availability-dot {
+    display: inline-block; width: 8px; height: 8px;
+    border-radius: 50%; background: var(--success);
+    box-shadow: 0 0 8px var(--success); margin-right: 6px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: var(--card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    padding: 28px 5%;
+    display: flex; justify-content: center; gap: 80px; flex-wrap: wrap;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.4rem; font-weight: 900; color: var(--blue); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+  /* SECTION */
+  .section { max-width: 1100px; margin: 0 auto; padding: 80px 5%; }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem); font-weight: 900;
+    text-transform: uppercase; letter-spacing: 0.03em;
+    margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 50px; }
+
+  /* PRICING */
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+
+  .price-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+    padding: 28px 24px; transition: border-color 0.2s, box-shadow 0.2s;
+    cursor: pointer; position: relative; overflow: hidden;
+  }
+  .price-card:hover, .price-card.active {
+    border-color: var(--blue);
+    box-shadow: 0 0 20px rgba(0,136,255,0.12);
+  }
+  .price-card.popular::before {
+    content: 'MOST POPULAR';
+    position: absolute; top: 12px; right: -22px;
+    background: var(--blue); color: #fff;
+    font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+    padding: 4px 32px; transform: rotate(45deg);
+  }
+
+  .price-duration {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 10px;
+  }
+  .price-amount {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.6rem; font-weight: 900; color: var(--white); line-height: 1;
+  }
+  .price-amount sub { font-size: 1rem; font-weight: 400; color: var(--muted); }
+  .price-note { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  .price-perks { margin-top: 18px; list-style: none; }
+  .price-perks li {
+    font-size: 0.82rem; padding: 4px 0; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .price-perks li::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+  /* BOOKING FORM */
+  .booking-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 48px;
+  }
+
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+
+  label {
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+  }
+
+  input, select, textarea {
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 8px; padding: 12px 16px;
+    color: var(--white); font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(0,136,255,0.12);
+  }
+  input::placeholder, textarea::placeholder { color: var(--muted); }
+  select option { background: var(--dark); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .slot-select { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; margin-top: 4px; }
+  .slot-btn {
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 8px; padding: 10px 6px; text-align: center;
+    font-size: 0.8rem; font-weight: 500; color: var(--muted);
+    cursor: pointer; transition: all 0.15s; user-select: none;
+  }
+  .slot-btn:hover { border-color: var(--blue); color: var(--white); }
+  .slot-btn.chosen { background: var(--blue-glow); border-color: var(--blue); color: var(--blue); font-weight: 600; }
+  .slot-btn.booked { opacity: 0.35; cursor: not-allowed; pointer-events: none; text-decoration: line-through; }
+
+  .deposit-note {
+    background: rgba(255,170,0,0.08); border: 1px solid rgba(255,170,0,0.3);
+    border-radius: 8px; padding: 14px 18px;
+    font-size: 0.83rem; color: #ffcc55;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .deposit-note strong { display: block; margin-bottom: 2px; }
+
+  .form-divider {
+    grid-column: 1 / -1; border: none;
+    border-top: 1px solid var(--border); margin: 8px 0;
+  }
+
+  /* TERMS */
+  .terms-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden;
+  }
+
+  .terms-header {
+    background: linear-gradient(135deg, #12121a, #1a1a2e);
+    padding: 32px 40px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 16px;
+  }
+
+  .terms-icon { font-size: 2rem; }
+  .terms-header h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.5rem; font-weight: 700; text-transform: uppercase;
+  }
+  .terms-header p { color: var(--muted); font-size: 0.82rem; margin-top: 2px; }
+
+  .terms-body { padding: 36px 40px; }
+
+  .terms-section { margin-bottom: 32px; }
+  .terms-section:last-child { margin-bottom: 0; }
+
+  .terms-section h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.08em; color: var(--blue); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  .terms-list { list-style: none; }
+  .terms-list li {
+    font-size: 0.87rem; color: #c0c0d8; padding: 7px 0;
+    border-bottom: 1px solid rgba(42,42,61,0.6);
+    padding-left: 20px; position: relative; line-height: 1.5;
+  }
+  .terms-list li:last-child { border-bottom: none; }
+  .terms-list li::before {
+    content: '—'; position: absolute; left: 0; color: var(--border);
+  }
+  .terms-list li strong { color: var(--white); }
+
+  .fine-table { width: 100%; border-collapse: collapse; font-size: 0.83rem; margin-top: 8px; }
+  .fine-table th {
+    background: var(--dark); padding: 10px 14px; text-align: left;
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+  .fine-table td {
+    padding: 10px 14px; color: #c0c0d8;
+    border-bottom: 1px solid rgba(42,42,61,0.4);
+  }
+  .fine-table tr:last-child td { border-bottom: none; }
+  .fine-amount { color: var(--danger); font-weight: 600; }
+
+  /* TERMS AGREEMENT */
+  .agree-box {
+    background: rgba(0,136,255,0.05); border: 1px solid rgba(0,136,255,0.2);
+    border-radius: 10px; padding: 20px 24px; margin-top: 32px;
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .agree-box input[type=checkbox] {
+    width: 20px; height: 20px; flex-shrink: 0; cursor: pointer;
+    accent-color: var(--blue); margin-top: 2px;
+  }
+  .agree-box label {
+    text-transform: none; letter-spacing: 0;
+    font-size: 0.85rem; color: var(--muted); line-height: 1.6;
+    font-weight: 400; cursor: pointer;
+  }
+  .agree-box label a { color: var(--blue); text-decoration: none; }
+
+  /* RULES CHIPS */
+  .rules-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 10px; }
+  .rule-chip {
+    background: var(--dark); border: 1px solid var(--border);
+    border-radius: 10px; padding: 16px 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+  }
+  .rule-chip .icon { font-size: 1.4rem; flex-shrink: 0; }
+  .rule-chip h5 { font-size: 0.83rem; font-weight: 600; color: var(--white); margin-bottom: 2px; }
+  .rule-chip p { font-size: 0.76rem; color: var(--muted); line-height: 1.4; }
+
+  /* CONFIRMATION */
+  #confirmation {
+    display: none;
+    background: var(--card); border: 1px solid var(--success);
+    border-radius: 16px; padding: 60px 40px; text-align: center;
+    box-shadow: 0 0 40px rgba(0,204,136,0.08);
+  }
+  .confirm-icon { font-size: 4rem; margin-bottom: 20px; }
+  .confirm-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.5rem; font-weight: 900; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .confirm-id {
+    background: var(--dark); border: 1px solid var(--border);
+    display: inline-block; padding: 8px 22px; border-radius: 6px;
+    font-family: monospace; font-size: 1.1rem; letter-spacing: 0.1em;
+    color: var(--blue); margin: 16px 0;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark); border-top: 1px solid var(--border);
+    text-align: center; padding: 32px 5%;
+    color: var(--muted); font-size: 0.8rem;
+  }
+  footer a { color: var(--blue); text-decoration: none; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding: 60px 5% 50px; }
+    .ps5-visual { display: none; }
+    .form-grid { grid-template-columns: 1fr; }
+    .form-group.full { grid-column: 1; }
+    .stats-bar { gap: 40px; }
+    .booking-wrap { padding: 28px 22px; }
+    .terms-header, .terms-body { padding: 24px 22px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Play<span>Hub</span> PS5</div>
+  <div class="nav-links">
+    <a href="#pricing">Pricing</a>
+    <a href="#book">Book Now</a>
+    <a href="#terms">Terms</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">Premium Gaming Rental</div>
+    <h1>
+      Book Your
+      <span class="accent">PS5</span>
+      Session
+    </h1>
+    <p class="hero-desc">
+      Experience PlayStation 5 gaming without owning one. Pick your slot, confirm your booking, and show up ready to play — controllers, cables, and games all included.
+    </p>
+    <div class="hero-ctas">
+      <a href="#book" class="btn-primary">⚡ Book a Slot</a>
+      <a href="#pricing" class="btn-secondary">View Pricing</a>
+    </div>
+  </div>
+  <div class="ps5-visual">
+    <div class="ps5-card">
+      <div class="ps5-badge">Available Now</div>
+      <div class="ps5-icon">🎮</div>
+      <div style="color: var(--muted); font-size:0.78rem; margin-bottom:6px;">
+        <span class="availability-dot"></span> PlayStation 5 · Disc Edition
+      </div>
+      <div style="display:flex; gap:16px; justify-content:center; margin: 10px 0;">
+        <div style="background:var(--dark); border:1px solid var(--border); border-radius:8px; padding:12px 20px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:900;">3 Days</div>
+          <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Short Rental</div>
+        </div>
+        <div style="background:var(--blue-glow); border:1px solid var(--blue); border-radius:8px; padding:12px 20px; text-align:center;">
+          <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.6rem; font-weight:900; color:var(--blue);">1 Week</div>
+          <div style="font-size:0.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.08em;">Best Value</div>
+        </div>
+      </div>
+      <div style="margin-top: 20px; display: flex; justify-content: center; gap: 12px;">
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;">🕹️</div>
+          <div style="font-size:0.65rem; color:var(--muted);">2 Controllers</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;">📺</div>
+          <div style="font-size:0.65rem; color:var(--muted);">4K TV</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;">🎧</div>
+          <div style="font-size:0.65rem; color:var(--muted);">Headset</div>
+        </div>
+        <div style="text-align:center;">
+          <div style="font-size:1.1rem;">🎮</div>
+          <div style="font-size:0.65rem; color:var(--muted);">10+ Games</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Games Available</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">2</div>
+    <div class="stat-label">DualSense Controllers</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">4K</div>
+    <div class="stat-label">HDR Display</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">3D / 1W</div>
+    <div class="stat-label">Rental Plans</div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div class="section" id="pricing">
+  <div class="section-title">Session Pricing</div>
+  <p class="section-sub">Two simple rental plans — contact us on WhatsApp to confirm your price and availability.</p>
+
+  <div class="pricing-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); max-width: 700px;">
+    <div class="price-card" onclick="selectPlan(this,'3 Days')">
+      <div class="price-duration">3-Day Rental</div>
+      <div class="price-amount">3 Days</div>
+      <div class="price-note">Console delivered / picked up · Price on enquiry</div>
+      <ul class="price-perks">
+        <li>PS5 console (Disc Edition)</li>
+        <li>2 DualSense controllers</li>
+        <li>Full game library access</li>
+        <li>HDMI & all cables included</li>
+        <li>₹5,000 security deposit</li>
+      </ul>
+    </div>
+    <div class="price-card popular" onclick="selectPlan(this,'1 Week')">
+      <div class="price-duration">1-Week Rental</div>
+      <div class="price-amount">1 Week</div>
+      <div class="price-note">Best value · Price on enquiry</div>
+      <ul class="price-perks">
+        <li>PS5 console (Disc Edition)</li>
+        <li>2 DualSense controllers</li>
+        <li>Full game library access</li>
+        <li>HDMI & all cables included</li>
+        <li>₹5,000 security deposit</li>
+        <li>Free pickup & return</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING FORM -->
+<div class="section" id="book">
+  <div class="section-title">Reserve Your Slot</div>
+  <p class="section-sub">Fill in your details to confirm a booking. You'll receive confirmation via phone/WhatsApp.</p>
+
+  <div class="booking-wrap" id="bookingForm">
+    <div class="form-grid">
+      <!-- Personal Info -->
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="fname" placeholder="Your full name" required>
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp *</label>
+        <input type="tel" id="phone" placeholder="+91 00000 00000" required>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="email" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label>Age</label>
+        <input type="number" id="age" placeholder="Must be 10+" min="10">
+      </div>
+
+      <hr class="form-divider">
+
+      <!-- Booking Details -->
+      <div class="form-group">
+        <label>Rental Start Date *</label>
+        <input type="date" id="bdate" required>
+      </div>
+      <div class="form-group">
+        <label>Rental Plan *</label>
+        <select id="duration">
+          <option value="">Select plan</option>
+          <option value="3 Days">3-Day Rental</option>
+          <option value="1 Week">1-Week Rental</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label>Number of Players</label>
+        <select id="players">
+          <option>1 player</option>
+          <option>2 players</option>
+          <option>3–4 players (spectators OK)</option>
+        </select>
+      </div>
+
+      <div class="form-group full">
+        <label>Game Preference (optional)</label>
+        <input type="text" id="game" placeholder="e.g. FIFA, God of War, Spider-Man…">
+      </div>
+
+      <div class="form-group full">
+        <label>Any special requests?</label>
+        <textarea id="notes" placeholder="e.g. extra chairs, specific game installed in advance…"></textarea>
+      </div>
+
+      <hr class="form-divider">
+
+      <div class="form-group full">
+        <div class="deposit-note">
+          <span>⚠️</span>
+          <div>
+            <strong>Refundable Security Deposit: ₹5,000</strong>
+            A security deposit of ₹5,000 is collected before the console is handed over. This is fully refunded at the end of your rental period after equipment inspection, minus any fines for damage. If the PS5 console or controller (remote) is damaged, the <strong>full replacement cost</strong> will be recovered from the deposit or charged separately.
+          </div>
+        </div>
+      </div>
+
+      <!-- Terms agree -->
+      <div class="form-group full">
+        <div class="agree-box">
+          <input type="checkbox" id="agreeTerms">
+          <label for="agreeTerms">
+            I have read and agree to the <a href="#terms">Terms & Conditions</a> including the damage fine policy, security deposit requirement, and conduct rules. I confirm that the information I provided is accurate and I take responsibility for the PS5 console and accessories during my session.
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group full" style="margin-top:8px;">
+        <button class="btn-primary" onclick="submitBooking()" style="width:100%; justify-content:center; padding:16px;">
+          ⚡ Confirm Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirmation message -->
+  <div id="confirmation">
+    <div class="confirm-icon">✅</div>
+    <div class="confirm-title">Booking Confirmed!</div>
+    <p style="color:var(--muted);">Your PS5 slot has been reserved. Booking ID:</p>
+    <div class="confirm-id" id="confirmId">PS5-000000</div>
+    <p style="color:var(--muted); font-size:0.85rem; max-width:420px; margin: 0 auto; line-height:1.7;">
+      We'll contact you on WhatsApp to confirm the rental, discuss pricing, and arrange console handover. Please keep ₹5,000 security deposit ready.
+    </p>
+    <div style="margin-top:28px;">
+      <button class="btn-secondary" onclick="resetForm()">Book Another Slot</button>
+    </div>
+  </div>
+</div>
+
+<!-- QUICK RULES -->
+<div style="background: var(--dark); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <div class="section" style="padding-top: 60px; padding-bottom: 60px;">
+    <div class="section-title">House Rules</div>
+    <p class="section-sub">Quick overview — full terms below.</p>
+    <div class="rules-grid">
+      <div class="rule-chip">
+        <div class="icon">🍔</div>
+        <div>
+          <h5>No Food Near Console</h5>
+          <p>Drinks with lids allowed. Absolutely no open food around the PS5 or controllers.</p>
+        </div>
+      </div>
+      <div class="rule-chip">
+        <div class="icon">💥</div>
+        <div>
+          <h5>Handle With Care</h5>
+          <p>No throwing, hitting, or rough handling of controllers or the console.</p>
+        </div>
+      </div>
+      <div class="rule-chip">
+        <div class="icon">🔊</div>
+        <div>
+          <h5>Reasonable Volume</h5>
+          <p>Keep audio at a respectful level. Use headsets for late-night sessions.</p>
+        </div>
+      </div>
+      <div class="rule-chip">
+        <div class="icon">🔌</div>
+        <div>
+          <h5>Don't Unplug Anything</h5>
+          <p>Do not disconnect cables, HDMI, or power adapters without permission.</p>
+        </div>
+      </div>
+      <div class="rule-chip">
+        <div class="icon">🔐</div>
+        <div>
+          <h5>No Account Changes</h5>
+          <p>Do not log into or change PSN accounts. Guest profiles provided.</p>
+        </div>
+      </div>
+      <div class="rule-chip">
+        <div class="icon">⏱️</div>
+        <div>
+          <h5>Slot Discipline</h5>
+          <p>Vacate promptly when your time ends. 15-min grace, then overtime charges apply.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TERMS & CONDITIONS -->
+<div class="section" id="terms">
+  <div class="section-title">Terms & Conditions</div>
+  <p class="section-sub">Please read carefully before booking. All renters are bound by these terms.</p>
+
+  <div class="terms-wrap">
+    <div class="terms-header">
+      <div class="terms-icon">📋</div>
+      <div>
+        <h3>PlayStation 5 Rental Agreement</h3>
+        <p>Effective from your booking confirmation date. Last updated June 2025.</p>
+      </div>
+    </div>
+    <div class="terms-body">
+
+      <div class="terms-section">
+        <h4>📌 1. General Terms</h4>
+        <ul class="terms-list">
+          <li>By confirming a booking, the renter agrees to all terms listed on this page without exception.</li>
+          <li>The renter must be at least <strong>10 years of age</strong>. Minors below 16 must be accompanied by a parent or guardian who co-signs responsibility.</li>
+          <li>A <strong>valid government-issued ID</strong> (Aadhaar, School ID, Voter Card, Passport) must be shown at the start of every session.</li>
+          <li>The owner reserves the right to refuse service to anyone who appears intoxicated, disruptive, or unfit to operate the equipment safely.</li>
+          <li>Bookings are confirmed only after WhatsApp or verbal confirmation from the owner. Online form submission alone does not guarantee the slot.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>💰 2. Payment & Deposits</h4>
+        <ul class="terms-list">
+          <li>Rental fees are payable <strong>in full before the console is handed over</strong> (cash, UPI, or agreed digital payment).</li>
+          <li>A refundable <strong>security deposit of ₹5,000</strong> is collected before every rental and returned after equipment inspection at the end of the rental period.</li>
+          <li>If the PS5 console or DualSense controller sustains any damage, <strong>the full market replacement cost</strong> will be charged — no partial amounts. The deposit will be adjusted against this, and any remaining balance must be paid immediately.</li>
+          <li>No credit or deferred payment is available without prior written agreement from the owner.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>⚠️ 3. Damage, Scratches & Fine Policy</h4>
+        <p style="color:var(--muted); font-size:0.83rem; margin-bottom:14px;">
+          The owner documents the condition of all equipment before every session. Any new damage found after your session will be charged as follows:
+        </p>
+        <table class="fine-table">
+          <thead>
+            <tr>
+              <th>Damage / Issue</th>
+              <th>Fine</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>PS5 Console — any physical damage</strong> (scratches, dents, cracks)</td><td class="fine-amount">Full replacement cost of PS5</td></tr>
+            <tr><td><strong>PS5 Console — liquid spill / internal damage</strong></td><td class="fine-amount">Full replacement cost of PS5</td></tr>
+            <tr><td><strong>PS5 Console — theft or total loss</strong></td><td class="fine-amount">Full replacement cost + ₹5,000 penalty</td></tr>
+            <tr><td><strong>DualSense Controller (Remote) — any damage</strong> (scratches, broken buttons, cracked casing)</td><td class="fine-amount">Full replacement cost of controller</td></tr>
+            <tr><td><strong>DualSense Controller — liquid spill / non-functional</strong></td><td class="fine-amount">Full replacement cost of controller</td></tr>
+            <tr><td><strong>DualSense Controller — theft or loss</strong></td><td class="fine-amount">Full replacement cost + ₹2,000 penalty</td></tr>
+            <tr><td>Disc scratched or cracked</td><td class="fine-amount">Full replacement cost per disc</td></tr>
+            <tr><td>HDMI cable / power cable damage</td><td class="fine-amount">₹300 – ₹600</td></tr>
+            <tr><td>Theft of any accessory</td><td class="fine-amount">Full replacement + ₹2,000 penalty</td></tr>
+          </tbody>
+        </table>
+        <p style="color:var(--danger); font-size:0.82rem; margin-top:12px; font-weight:600;">
+          ⚠️ There are NO partial fines for console or controller damage. Any damage to the PS5 or DualSense remote will attract the full market replacement cost — no exceptions.
+        </p>
+      </div>
+
+      <div class="terms-section">
+        <h4>🍔 4. Conduct & Equipment Use</h4>
+        <ul class="terms-list">
+          <li><strong>No food</strong> within arm's reach of the PS5, controllers, or TV. Only sealed-lid beverages are permitted.</li>
+          <li>Do not forcefully eject discs, slam disc trays, or insert foreign objects into any port.</li>
+          <li>Do not <strong>unplug, reposition, or modify</strong> any hardware connections without owner permission.</li>
+          <li>The renter must not log into or modify any PSN account. Guest profiles are provided for all sessions.</li>
+          <li>Do not attempt to download, install, or delete any games or software without prior approval.</li>
+          <li>Volume must remain at a <strong>reasonable level</strong>. Headsets must be used after 10:00 PM.</li>
+          <li>The renter is responsible for the behaviour of all people present during their booked session.</li>
+          <li>Smoking, vaping, or use of any intoxicants is <strong>strictly prohibited</strong> on the premises.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>⏱️ 5. Return Policy & Late Returns</h4>
+        <ul class="terms-list">
+          <li>The console must be returned by <strong>the end date agreed at booking</strong>. Late returns without prior notice will attract a penalty of the daily rental rate for each additional day.</li>
+          <li>The renter must inform the owner <strong>at least 24 hours in advance</strong> if an extension is needed. Extensions are subject to availability.</li>
+          <li>The console must be returned in the same condition it was received, with all accessories (controllers, cables, discs) accounted for.</li>
+          <li>A condition check will be performed at return. The renter must be present or reachable during this inspection.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>❌ 6. Cancellations & Refunds</h4>
+        <ul class="terms-list">
+          <li>Cancellations made <strong>24 hours or more</strong> before the slot receive a full refund of the session fee.</li>
+          <li>Cancellations made <strong>less than 24 hours</strong> before the slot are subject to a <strong>50% cancellation charge</strong>.</li>
+          <li>No-shows forfeit the session fee entirely. The security deposit is refunded.</li>
+          <li>The owner may cancel or reschedule a booking due to equipment failure, power outages, or unavoidable circumstances. A full refund will be issued in such cases.</li>
+          <li>Refunds are processed within <strong>2–3 business days</strong> to the original payment method.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>🔒 7. Liability</h4>
+        <ul class="terms-list">
+          <li>The owner is <strong>not responsible</strong> for any personal injury sustained while on the premises unless due to direct negligence of the owner.</li>
+          <li>The owner is not liable for loss of personal belongings left on the premises.</li>
+          <li>The owner does not guarantee uninterrupted gaming sessions due to internet outages, power cuts, or technical failures. A proportional time credit may be offered at the owner's discretion.</li>
+          <li>The renter assumes full liability for all equipment from the moment the session begins until the equipment is inspected and cleared at session end.</li>
+        </ul>
+      </div>
+
+      <div class="terms-section">
+        <h4>🔄 8. Amendments</h4>
+        <ul class="terms-list">
+          <li>The owner reserves the right to amend these terms at any time. Updated terms apply to all new bookings from the date of publication.</li>
+          <li>Any exceptions to these terms must be agreed upon <strong>in writing</strong> before the session begins.</li>
+          <li>These terms constitute the full agreement between the owner and renter. No verbal agreements supersede this document.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p style="font-size:1rem; font-weight:600; font-family:'Barlow Condensed', sans-serif; letter-spacing:0.05em; margin-bottom:8px;">
+    PlayHub PS5 Rental
+  </p>
+  <p>Reach us on WhatsApp for queries · Open 6 AM – 12 Midnight</p>
+  <p style="margin-top:8px;">© 2025 PlayHub. All rights reserved. · <a href="#terms">Terms & Conditions</a></p>
+</footer>
+
+<script>
+  // Set min date to today
+  const dateInput = document.getElementById('bdate');
+  const today = new Date().toISOString().split('T')[0];
+  dateInput.setAttribute('min', today);
+
+  function selectPlan(card, duration) {
+    document.querySelectorAll('.price-card').forEach(c => c.classList.remove('active'));
+    card.classList.add('active');
+    const sel = document.getElementById('duration');
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === duration) {
+        sel.selectedIndex = i; break;
+      }
+    }
+  }
+
+  // ============================================================
+  // PASTE YOUR GOOGLE APPS SCRIPT URL HERE AFTER SETUP
+  // ============================================================
+  const SHEET_URL = 'YOUR_APPS_SCRIPT_URL_HERE';
+  // ============================================================
+
+  function submitBooking() {
+    const name     = document.getElementById('fname').value.trim();
+    const phone    = document.getElementById('phone').value.trim();
+    const email    = document.getElementById('email').value.trim();
+    const age      = document.getElementById('age').value.trim();
+    const date     = document.getElementById('bdate').value;
+    const duration = document.getElementById('duration').value;
+    const players  = document.getElementById('players').value;
+    const game     = document.getElementById('game').value.trim();
+    const notes    = document.getElementById('notes').value.trim();
+    const agreed   = document.getElementById('agreeTerms').checked;
+
+    if (!name)     return alert('Please enter your full name.');
+    if (!phone)    return alert('Please enter your phone number.');
+    if (!date)     return alert('Please select a rental start date.');
+    if (!duration) return alert('Please select a rental plan (3 Days or 1 Week).');
+    if (!agreed)   return alert('You must agree to the Terms & Conditions to proceed.');
+
+    const id = 'PS5-' + Math.floor(100000 + Math.random() * 900000);
+    const booking = { id, name, phone, email, age, date, duration, players, game, notes,
+                      submittedAt: new Date().toLocaleString() };
+
+    // Save to localStorage as backup
+    const all = JSON.parse(localStorage.getItem('ps5_bookings') || '[]');
+    all.push(booking);
+    localStorage.setItem('ps5_bookings', JSON.stringify(all));
+
+    // Send to Google Sheets
+    if (SHEET_URL && SHEET_URL !== 'YOUR_APPS_SCRIPT_URL_HERE') {
+      fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(booking)
+      }).catch(() => {}); // silent fail — data is in localStorage anyway
+    }
+
+    document.getElementById('confirmId').textContent = id;
+    document.getElementById('bookingForm').style.display = 'none';
+    document.getElementById('confirmation').style.display = 'block';
+    document.getElementById('confirmation').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function resetForm() {
+    document.getElementById('bookingForm').style.display = 'block';
+    document.getElementById('confirmation').style.display = 'none';
+    document.getElementById('bookingForm').scrollIntoView({ behavior: 'smooth' });
+    ['fname','phone','email','age','bdate','duration','game','notes'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('agreeTerms').checked = false;
+    document.querySelectorAll('.price-card').forEach(c => c.classList.remove('active'));
+  }
+
+  // ── ADMIN PANEL ──────────────────────────────────────────────
+  let adminUnlocked = false;
+  let adminClickCount = 0;
+
+  // Secret: click the logo 5 times to open admin login
+  document.querySelector('.logo').addEventListener('click', () => {
+    adminClickCount++;
+    if (adminClickCount >= 5) {
+      adminClickCount = 0;
+      document.getElementById('adminOverlay').style.display = 'flex';
+      document.getElementById('adminPass').focus();
+    }
+  });
+
+  function adminLogin() {
+    const pass = document.getElementById('adminPass').value;
+    if (pass === 'ps5admin123') {
+      adminUnlocked = true;
+      document.getElementById('adminOverlay').style.display = 'none';
+      document.getElementById('adminPass').value = '';
+      showAdminPanel();
+    } else {
+      document.getElementById('adminError').style.display = 'block';
+    }
+  }
+
+  function closeAdminLogin() {
+    document.getElementById('adminOverlay').style.display = 'none';
+    document.getElementById('adminPass').value = '';
+    document.getElementById('adminError').style.display = 'none';
+    adminClickCount = 0;
+  }
+
+  function showAdminPanel() {
+    const panel = document.getElementById('adminPanel');
+    panel.style.display = 'block';
+    panel.scrollIntoView({ behavior: 'smooth' });
+    renderBookings();
+  }
+
+  function closeAdmin() {
+    document.getElementById('adminPanel').style.display = 'none';
+    adminUnlocked = false;
+  }
+
+  function renderBookings(filter = '') {
+    const bookings = JSON.parse(localStorage.getItem('ps5_bookings') || '[]');
+    const tbody = document.getElementById('bookingsTbody');
+    const count = document.getElementById('bookingCount');
+
+    const filtered = filter
+      ? bookings.filter(b =>
+          b.name.toLowerCase().includes(filter.toLowerCase()) ||
+          b.phone.includes(filter) ||
+          b.id.toLowerCase().includes(filter.toLowerCase()) ||
+          b.duration.toLowerCase().includes(filter.toLowerCase())
+        )
+      : bookings;
+
+    count.textContent = filtered.length + ' booking' + (filtered.length !== 1 ? 's' : '');
+
+    if (filtered.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:40px;">No bookings yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = filtered.slice().reverse().map((b, i) => `
+      <tr>
+        <td><span style="font-family:monospace; color:var(--blue); font-size:0.8rem;">${b.id}</span></td>
+        <td><strong>${b.name}</strong></td>
+        <td>${b.phone}</td>
+        <td>${b.date}</td>
+        <td><span style="background:var(--blue-glow); border:1px solid var(--blue); color:var(--blue); padding:2px 10px; border-radius:20px; font-size:0.75rem; white-space:nowrap;">${b.duration}</span></td>
+        <td>${b.players || '—'}</td>
+        <td style="color:var(--muted); font-size:0.78rem;">${b.submittedAt}</td>
+        <td>
+          <button onclick="deleteBooking('${b.id}')"
+            style="background:rgba(255,68,102,0.1); border:1px solid var(--danger); color:var(--danger);
+            padding:4px 10px; border-radius:4px; font-size:0.72rem; cursor:pointer; font-weight:600;">
+            Delete
+          </button>
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  function deleteBooking(id) {
+    if (!confirm('Delete booking ' + id + '?')) return;
+    const all = JSON.parse(localStorage.getItem('ps5_bookings') || '[]');
+    localStorage.setItem('ps5_bookings', JSON.stringify(all.filter(b => b.id !== id)));
+    renderBookings(document.getElementById('adminSearch').value);
+  }
+
+  function exportCSV() {
+    const bookings = JSON.parse(localStorage.getItem('ps5_bookings') || '[]');
+    if (!bookings.length) return alert('No bookings to export.');
+    const headers = ['ID','Name','Phone','Email','Age','Start Date','Plan','Players','Game Preference','Notes','Submitted At'];
+    const rows = bookings.map(b => [b.id, b.name, b.phone, b.email||'', b.age||'', b.date, b.duration, b.players||'', b.game||'', b.notes||'', b.submittedAt]);
+    const csv = [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+    const a = document.createElement('a');
+    a.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+    a.download = 'ps5_bookings_' + new Date().toISOString().split('T')[0] + '.csv';
+    a.click();
+  }
+</script>
+
+
+<!-- ADMIN LOGIN OVERLAY -->
+<div id="adminOverlay" style="display:none; position:fixed; inset:0; z-index:999;
+  background:rgba(0,0,0,0.85); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center;">
+  <div style="background:#1a1a26; border:1px solid #2a2a3d; border-radius:16px;
+    padding:48px 40px; width:100%; max-width:380px; text-align:center;">
+    <div style="font-size:2.5rem; margin-bottom:16px;">🔐</div>
+    <div style="font-family:'Barlow Condensed',sans-serif; font-size:1.8rem; font-weight:900;
+      text-transform:uppercase; margin-bottom:6px; color:#f0f0f8;">Admin Access</div>
+    <p style="color:#7070a0; font-size:0.83rem; margin-bottom:28px;">Enter your admin password to continue.</p>
+    <input type="password" id="adminPass" placeholder="Password"
+      onkeydown="if(event.key==='Enter') adminLogin()"
+      style="width:100%; margin-bottom:12px; text-align:center; letter-spacing:0.15em; font-size:1rem;">
+    <div id="adminError" style="display:none; color:#ff4466; font-size:0.8rem; margin-bottom:12px;">
+      Incorrect password. Try again.
+    </div>
+    <div style="display:flex; gap:10px; margin-top:8px;">
+      <button onclick="closeAdminLogin()" style="flex:1; padding:12px; background:transparent; color:#f0f0f8;
+        border:1px solid #2a2a3d; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem;">Cancel</button>
+      <button onclick="adminLogin()" style="flex:1; padding:12px; background:#0088ff; color:#fff;
+        border:none; border-radius:6px; cursor:pointer; font-weight:600; font-size:0.85rem;">Login</button>
+    </div>
+    <p style="color:#7070a0; font-size:0.72rem; margin-top:20px; opacity:0.6;">
+      Tip: Click the logo 5 times to open this panel.
+    </p>
+  </div>
+</div>
+
+<!-- ADMIN PANEL -->
+<div id="adminPanel" style="display:none; background:#12121a; border-top:2px solid #0088ff; padding:60px 5%;">
+  <div style="max-width:1100px; margin:0 auto;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:32px;">
+      <div>
+        <div style="font-family:'Barlow Condensed',sans-serif; font-size:2rem; font-weight:900;
+          text-transform:uppercase; letter-spacing:0.03em; color:#f0f0f8;">
+          Admin Dashboard
+        </div>
+        <div id="bookingCount" style="color:#7070a0; font-size:0.83rem; margin-top:4px;">0 bookings</div>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button onclick="exportCSV()"
+          style="padding:10px 18px; background:transparent; color:#f0f0f8; border:1px solid #2a2a3d;
+          border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+          Export CSV
+        </button>
+        <button onclick="closeAdmin()"
+          style="padding:10px 18px; background:transparent; color:#ff4466; border:1px solid #ff4466;
+          border-radius:6px; font-size:0.8rem; font-weight:600; cursor:pointer;">
+          Close Admin
+        </button>
+      </div>
+    </div>
+
+    <input type="text" id="adminSearch" placeholder="Search by name, phone, booking ID or plan..."
+      oninput="renderBookings(this.value)"
+      style="width:100%; margin-bottom:20px; font-size:0.9rem; padding:14px 18px; background:#0a0a0f;
+      border:1px solid #2a2a3d; border-radius:8px; color:#f0f0f8; outline:none;">
+
+    <div style="overflow-x:auto; border-radius:12px; border:1px solid #2a2a3d;">
+      <table style="width:100%; border-collapse:collapse; font-size:0.83rem;">
+        <thead>
+          <tr style="background:#1a1a26;">
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Booking ID</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Name</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Phone</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Start Date</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Plan</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Players</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Submitted</th>
+            <th style="padding:12px 14px; text-align:left; color:#7070a0; font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; border-bottom:1px solid #2a2a3d;">Action</th>
+          </tr>
+        </thead>
+        <tbody id="bookingsTbody"></tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:24px; padding:18px 20px; background:rgba(0,136,255,0.05);
+      border:1px solid rgba(0,136,255,0.15); border-radius:10px; font-size:0.8rem; color:#7070a0;">
+      <strong style="color:#f0f0f8;">Google Sheets:</strong>
+      Once you paste your Apps Script URL into the SHEET_URL variable in the script, every new booking will also be sent to your Google Sheet automatically.
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
